@@ -1,0 +1,9 @@
+1/7 Python
+2/7 packages
+5475 packaged files match their publishers' checksums
+3/7 JARVIS
+4/7 voice
+5/7 JARVIS.exe
+6/7 source and documents
+7/7 licences
+Built /tmp/final/JARVIS_COMPLETE_FINAL_RELEASE

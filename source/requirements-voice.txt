@@ -1,0 +1,5 @@
+# Speech, all on this computer: microphone, speech to text (Whisper through sherpa-onnx), wake word (ONNX)
+sherpa-onnx>=2.0.4,<3
+sounddevice>=0.4.7
+onnxruntime>=1.19
+numpy>=1.26

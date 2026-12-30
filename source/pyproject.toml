@@ -1,0 +1,11 @@
+[project]
+name = "jarvis-personal"
+version = "2.0.0"
+description = "JARVIS: a local-first personal assistant for Windows"
+requires-python = ">=3.11,<3.14"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+norecursedirs = ["_tools", "e2e", "audio"]
+filterwarnings = ["ignore::DeprecationWarning"]

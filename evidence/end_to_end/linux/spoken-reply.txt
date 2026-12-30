@@ -1,0 +1,4 @@
+The spoken answer was recorded from the speakers: 5.0 seconds of sound.
+Turned back into text by JARVIS's own speech recognition: A minor research finds a item in a sorted list by checking the middle and throwing away half each time.
+The reply text was: A binary search finds an item in a sorted list by checking the middle and throwing away half each time.
+(espeak-ng's robotic voice explains small differences.)

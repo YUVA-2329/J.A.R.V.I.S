@@ -1,0 +1,6 @@
+Jane Doe
+3 years of experience
+B.Tech Computer Science
+AWS Certified Developer
+Built JARVIS AI Agent with Python, FastAPI, Docker, PyTorch.
+Software Engineer 2023-2026

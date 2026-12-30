@@ -1,0 +1,20 @@
+# Runs the automated and end-to-end tests on a real Windows computer at GitHub. No key or secret is needed.
+name: Windows tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --require-hashes -r requirements-voice.lock
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q -rs --basetemp ${{ github.workspace }}\work
+      - run: python tests/e2e/run_e2e.py --google stand-in --voice skip --out results --work results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: results, path: results}

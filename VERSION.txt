@@ -1,0 +1,6 @@
+JARVIS 2.0.0
+Source commit: e708b96679ad4a8c0a1a8034e73507bb032e518c
+Built: 2026-12-29T16:22Z
+Python: cpython-3.12.13
+Compiler: x86_64-w64-mingw32-gcc (GCC) 13-win32
+Packages: source/requirements-voice.lock

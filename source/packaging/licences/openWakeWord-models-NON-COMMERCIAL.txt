@@ -1,0 +1,7 @@
+The three files in voice\wake come from openWakeWord 0.5.1 by David Scripka, unchanged:
+https://github.com/dscripka/openWakeWord
+
+The models are licensed CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+That means credit is required, commercial use is NOT allowed, and changed versions must keep the same licence.
+
+To use JARVIS commercially, delete voice\wake (the microphone button keeps working) or train or license another wake word model.

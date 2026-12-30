@@ -1,0 +1,3 @@
+The launch is on Wodensday and the board approved the budget.
+Deploy token: FAKE_TEST_TOKEN_123456
+The team meets every Monday to review progress on the plan.

@@ -1,0 +1,20 @@
+{
+ "computer": "Linux 6.18.44-fc-v5796, 2 threads",
+ "start_service_s": 0.43,
+ "find_in_5000_files_s": 0.42,
+ "duplicates_in_5000_files_s": 0.26,
+ "read_1MB_text_s": 1.05,
+ "chat_round_trip_without_network_s": 0.12,
+ "interface_reply_while_busy_ms": {
+  "median": 45.2,
+  "worst": 71.3,
+  "samples": 27
+ },
+ "load_wake_word_s": 0.13,
+ "wake_word_ms_per_80ms_of_sound": 1.81,
+ "first_transcription_incl_loading_s": 1.51,
+ "transcribe_3.5s_of_speech_s": 0.69,
+ "idle_cpu_percent_of_one_core": 0.2,
+ "memory_MB": 553,
+ "threads": 5
+}

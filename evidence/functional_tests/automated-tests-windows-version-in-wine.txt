@@ -1,0 +1,19 @@
+........................................................................ [ 16%]
+s....................................................................... [ 32%]
+.................................................ss..................... [ 48%]
+........................................................................ [ 64%]
+........................................................................ [ 80%]
+....................s................................................... [ 96%]
+..................                                                       [100%]
+============================== warnings summary ===============================
+tests/test_features.py::test_research_cites_real_pages
+  Z:\tmp\shim6\JARVIS\runtime\Lib\site-packages\urllib3\contrib\socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] source\tests\test_features.py:501: needs openssl
+SKIPPED [1] source\tests\test_part2.py:660: uses small shell programs
+SKIPPED [1] source\tests\test_part2.py:671: uses small shell programs
+SKIPPED [1] source\tests\test_security.py:175: links can't be made here: [WinError 50] Request not supported
+446 passed, 4 skipped, 1 warning in 105.72s (0:01:45)
