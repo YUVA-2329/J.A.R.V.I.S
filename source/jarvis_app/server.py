@@ -428,7 +428,16 @@ def create_app(j: Jarvis) -> FastAPI:
 
     @app.get("/api/model")
     async def model(live: int = 0):
-        return {**await j.gateway.health(bool(live)), "last": j.gateway.last, "offered": MODELS, "offered_embeddings": EMBEDDING_MODELS}
+        h = await j.gateway.health(bool(live))
+        offered = dict(MODELS)
+        offered_emb = dict(EMBEDDING_MODELS)
+        for lm in h.get("local_models") or []:
+            key = f"ollama:{lm}"
+            if "embed" in lm.lower():
+                offered_emb.setdefault(key, f"Ollama: {lm} (local)")
+            else:
+                offered.setdefault(key, f"Ollama: {lm} (local)")
+        return {**h, "last": j.gateway.last, "offered": offered, "offered_embeddings": offered_emb}
 
     @app.post("/api/model/check")
     async def model_check():

@@ -153,7 +153,7 @@ class Gemini:
         if schema:
             payload["format"] = "json"
         seen = False
-        async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=5), transport=self._transport, follow_redirects=False) as c:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(max(float(timeout), 90.0), connect=5), transport=self._transport, follow_redirects=False) as c:
             async with c.stream("POST", f"{OLLAMA_BASE}/api/chat", json=payload) as r:
                 if r.status_code != 200:
                     text = (await r.aread())[:2000].decode("utf-8", "replace")
@@ -248,10 +248,25 @@ class Gemini:
     def _note(self, status: str) -> None:
         self._db.set("provider_status", {"status": status, "at": time.time(), "model": self._settings.get().model})
 
+    async def embed(self, text: str) -> list[float]:
+        """Generate a local embedding vector using the configured Ollama embedding model."""
+        m = self._settings.get().embedding_model or "ollama:qwen3-embedding:0.6b"
+        local_name = m.removeprefix("ollama:")
+        async with httpx.AsyncClient(timeout=httpx.Timeout(90.0, connect=5), transport=self._transport, follow_redirects=False) as c:
+            r = await c.post(f"{OLLAMA_BASE}/api/embed", json={"model": local_name, "input": text})
+            r.raise_for_status()
+            d = r.json()
+            embs = d.get("embeddings") or []
+            return list(embs[0]) if embs else list(d.get("embedding") or [])
+
     async def health(self, live: bool = False) -> dict:
         s = self._settings.get()
-        if s.model.startswith("ollama:"):
+        local_models: list[str] = []
+        if s.model.startswith("ollama:") or self._transport is None:
             ollama_ok, local_models = await self._ollama_tags()
+        else:
+            ollama_ok = False
+        if s.model.startswith("ollama:"):
             local_name = s.model.removeprefix("ollama:")
             has_model = ollama_ok and (local_name in local_models or f"{local_name}:latest" in local_models)
             st = "connected" if has_model else ("PROVIDER_MODEL_UNAVAILABLE" if ollama_ok else "PROVIDER_OFFLINE")
@@ -264,7 +279,7 @@ class Gemini:
         bad = {"no_key": "Add your Gemini key to start using the AI.", "PROVIDER_KEY_INVALID": "Google didn't accept the saved key.", "PROVIDER_PERMISSION_DENIED": "The saved key isn't allowed to use this model.",
                "PROVIDER_MODEL_UNAVAILABLE": "Google doesn't offer this model any more.", "PROVIDER_QUOTA_EXCEEDED": "Today's Gemini allowance is used up.", "PROVIDER_OFFLINE": "The last request couldn't reach Google."}
         out = {"provider": "Google Gemini", "model": s.model, "configured": bool(key), "key_source": source, "status": st, "checked_at": note.get("at") if key else None,
-               "ready": bool(key) and st not in ("PROVIDER_KEY_INVALID", "PROVIDER_PERMISSION_DENIED", "PROVIDER_MODEL_UNAVAILABLE"), "message": bad.get(st, ""), "local_models": []}
+               "ready": bool(key) and st not in ("PROVIDER_KEY_INVALID", "PROVIDER_PERMISSION_DENIED", "PROVIDER_MODEL_UNAVAILABLE"), "message": bad.get(st, ""), "local_models": local_models}
         if live and key:
             out["models"] = await self.models()
         return out
