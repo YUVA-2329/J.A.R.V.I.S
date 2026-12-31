@@ -30,6 +30,20 @@ export function top() {
     h("button.icon", { type: "button", title: "Settings", "aria-label": "Settings", onclick: () => go("model") }, icon("gear")),
     h("button.icon.task-toggle", { type: "button", title: "Current task", "aria-label": "Show the current task", "aria-expanded": String(S.side), onclick: () => { S.side = !S.side; $("app").classList.toggle("side-open", S.side); top(); } }, icon("panel")),
     h("button.btn", { type: "button", onclick: openOriginal }, icon("out"), "OpenJarvis"));
+  let hud = document.getElementById("wake-hud");
+  const showHud = ["WAKE_DETECTED", "LISTENING", "ACTIVE_SESSION", "SPEAKING", "THINKING", "TRANSCRIBING"].includes(v.state) || v.active_remaining_s > 0;
+  if (showHud) {
+    const mode = v.state === "LISTENING" ? "listening" : v.state === "SPEAKING" ? "speaking" : v.state === "WAKE_DETECTED" ? "wake" : "working";
+    if (!hud) {
+      hud = h("div.wake-hud", { id: "wake-hud", role: "status" });
+      document.body.appendChild(hud);
+    }
+    hud.replaceChildren(
+      h("div.orb", { "data-state": mode, style: `--lvl:${v.level || 0}` }, h("i"), h("i"), h("i")),
+      h("div", {}, h("strong", {}, VOICE[v.state] || "JARVIS"), rem ? h("div.muted.small", {}, `Active${rem}`) : null));
+  } else if (hud) {
+    hud.remove();
+  }
 }
 
 export const openOriginal = attempt(async () => {

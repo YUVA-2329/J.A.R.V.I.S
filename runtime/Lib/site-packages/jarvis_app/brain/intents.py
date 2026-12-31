@@ -220,12 +220,12 @@ def _rule(text: str) -> Step | None:
         return Step(intent=I.TYPE_TEXT, params={"text": x[1], "target": x[2]})
     if x := m(r"scroll\s+(up|down)(?: .+)?"):
         return Step(intent=I.SCROLL, params={"direction": x[1].lower()})
+    if x := m(r"(?:switch to|go to|use|turn on|enable|activate)?\s*(?:the )?(normal|dry[ -]?run|guide|background|controlled)(?: interaction| execution| control)? mode"):
+        return Step(intent=I.SETTINGS_CHANGE, params={"setting": "mode", "value": re.sub(r"[ -]", "_", x[1].lower()).replace("dryrun", "dry_run")})
     if x := m(r"(?:switch|go|change)\s+(?:back )?to\s+(?:the\s+)?(.+?)(?: window)?"):
         return Step(intent=I.SWITCH_WINDOW, params={"window": x[1]})
     if x := m(r"(?:speak|talk) (faster|slower)"):
         return Step(intent=I.SETTINGS_CHANGE, params={"setting": "rate", "value": x[1].lower()})
-    if x := m(r"(?:switch to|go to|use|turn on|enable|activate)?\s*(?:the )?(normal|dry[ -]?run|guide|background|controlled)(?: interaction| execution| control)? mode"):
-        return Step(intent=I.SETTINGS_CHANGE, params={"setting": "mode", "value": re.sub(r"[ -]", "_", x[1].lower()).replace("dryrun", "dry_run")})
     if x := m(r"(?:run|start|launch)\s+(?:the |my )?(.+?)\s+project|(?:run|start) (?:the |my )?project\s+(.+)"):
         return Step(intent=I.RUN_PROJECT, params={"project": x[1] or x[2]})
     if x := m(r"stop\s+(?:the |my )?(.+?)(?:\s+(?:project|server|app|process))"):

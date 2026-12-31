@@ -42,6 +42,7 @@ def bind() -> socket.socket:
 def main() -> None:
     ap = argparse.ArgumentParser(prog="jarvis", description="JARVIS personal assistant")
     ap.add_argument("--browser", action="store_true", help="use your web browser instead of the desktop window")
+    ap.add_argument("--background", action="store_true", help="start hidden in background waiting for Alt+M / Hey JARVIS")
     ap.add_argument("--no-window", action="store_true", help="start the local service and print its address")
     ap.add_argument("--reset-pin", action="store_true", help="forget the PIN and withdraw every permission it protected")
     a = ap.parse_args()
@@ -69,7 +70,7 @@ def main() -> None:
         if a.no_window:
             print(url, flush=True)
             j.quit.wait()
-        elif a.browser or not _window(j, url):
+        elif a.browser or not _window(j, url, background=a.background):
             webbrowser.open(url)
             j.quit.wait()
     except KeyboardInterrupt:
@@ -130,7 +131,7 @@ def _has_webview2() -> bool:
     return False
 
 
-def _window(j: Jarvis, url: str) -> bool:
+def _window(j: Jarvis, url: str, background: bool = False) -> bool:
     """True once the window has been shown and closed."""
     if sys.platform == "win32" and not _has_webview2():
         log.info("WebView2 isn't installed, using the browser")
@@ -142,7 +143,7 @@ def _window(j: Jarvis, url: str) -> bool:
     shown = []
     try:
         webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = True
-        j.window = webview.create_window("JARVIS", url, width=1280, height=800, min_size=(820, 560), background_color="#F5F5F7", text_select=True)
+        j.window = webview.create_window("JARVIS", url, width=1280, height=800, min_size=(820, 560), background_color="#F5F5F7", text_select=True, hidden=background)
         j.window.events.shown += lambda: shown.append(1)
         webview.start(private_mode=True)
     except Exception:

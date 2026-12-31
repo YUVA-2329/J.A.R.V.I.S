@@ -265,6 +265,7 @@ class Voice:
         self._closing = False
         self._active_until = 0.0
         self._on_stop = None
+        self._on_wake = None
         self.hotkey = GlobalHotkey(self.toggle_monitoring, on_stop=self.stop_all)
         if open_mic is None and sys.platform == "win32":
             self.hotkey.start()
@@ -642,6 +643,11 @@ class Voice:
                     last_wake = time.monotonic()
                     self._active_until = time.monotonic() + ACTIVE_SESSION_TTL
                     self._set(V.WAKE_DETECTED)
+                    if self._on_wake:
+                        try:
+                            self._on_wake()
+                        except Exception:
+                            pass
                     self._wake.reset()
                     self.speaker.stop()
                     self._abort.clear()

@@ -88,6 +88,7 @@ class Jarvis:
         self.voice = Voice(self.settings, self.bus, self._heard, open_mic)
         self.brain = Orchestrator(self)
         self.voice._on_stop = lambda: self.bus.loop.call_soon_threadsafe(self.brain.cancel_all) if self.bus.loop else None
+        self.voice._on_wake = self.show_window
         self.token = secrets.token_urlsafe(32)
         self.port = 0
         self.window: Any = None  # set by the desktop shell
@@ -95,6 +96,15 @@ class Jarvis:
         self.last_conversation = ""
         recover_interrupted(self.db)
         threading.Thread(target=self.projects.tidy_old, daemon=True, name="tidy").start()
+
+    def show_window(self) -> None:
+        """Bring the desktop window forward when 'Hey JARVIS' is heard."""
+        if self.window is not None:
+            try:
+                self.window.show()
+                self.window.restore()
+            except Exception:
+                pass
 
     def set_muted(self, on: bool) -> None:
         self.settings.update({"muted": on})

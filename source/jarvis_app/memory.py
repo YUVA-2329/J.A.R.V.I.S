@@ -120,6 +120,7 @@ class Memory:
         top = [r for _, r in sorted(scored, key=lambda x: -x[0])[:12]]
         for r in top:
             self.touch(r["id"])
+            r["access_count"] = (r.get("access_count") or 0) + 1
         return top
 
     def relevant(self, request: str) -> list[dict]:

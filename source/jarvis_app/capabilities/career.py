@@ -77,7 +77,7 @@ def clean_text(raw: str | None) -> str:
 def sanitize_untrusted(text: str) -> tuple[str, bool]:
     """Strip injection markers from external job/company text and report if suspicious."""
     flagged = bool(_INJECTION_RE.search(text or ""))
-    cleaned = _INJECTION_RE.sub("[filtered-untrusted-directive]", text or "")
+    cleaned = _INJECTION_RE.sub("[filtered-untrusted-directive]", text or "").replace("</data>", "")
     return redact(cleaned)[:8000], flagged
 
 
